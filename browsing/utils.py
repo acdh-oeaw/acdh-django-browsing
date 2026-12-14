@@ -18,7 +18,7 @@ class MergeColumn(django_tables2.Column):
     """renders a column with to checkbox - used to select objects for merging"""
 
     def __init__(self, *args, **kwargs):
-        super(MergeColumn, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
     def render(self, value):
         return mark_safe(input_form.format(value, value))
@@ -37,7 +37,7 @@ def get_entities_table(model_class):
 
 class GenericFilterFormHelper(FormHelper):
     def __init__(self, *args, **kwargs):
-        super(GenericFilterFormHelper, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.helper = FormHelper()
         self.form_class = "genericFilterForm"
         self.form_method = "GET"
@@ -82,14 +82,14 @@ class GenericListView(ExportMixin, django_tables2.SingleTableView):
         return all_cols
 
     def get_queryset(self, **kwargs):
-        qs = super(GenericListView, self).get_queryset()
+        qs = super().get_queryset()
         filter_class = self.get_filterset_class()
         self.filter = filter_class(self.request.GET, queryset=qs)
         self.filter.form.helper = self.formhelper_class()
         return self.filter.qs.distinct()
 
     def get_table(self, **kwargs):
-        table = super(GenericListView, self).get_table()
+        table = super().get_table()
         default_cols = self.init_columns
         all_cols = table.base_columns.keys()
         selected_cols = self.request.GET.getlist("columns") + default_cols
@@ -98,7 +98,7 @@ class GenericListView(ExportMixin, django_tables2.SingleTableView):
         return table
 
     def get_context_data(self, **kwargs):
-        context = super(GenericListView, self).get_context_data()
+        context = super().get_context_data()
         context["enable_merge"] = self.enable_merge
         togglable_colums = {
             key: value
@@ -168,7 +168,7 @@ class BaseCreateView(CreateView):
             return get_generic_form(self.model)
 
     def get_context_data(self, **kwargs):
-        context = super(BaseCreateView, self).get_context_data()
+        context = super().get_context_data()
         context["docstring"] = f"{self.model.__doc__}"
         context["class_name"] = f"{self.model.__name__}"
         context["verbose_name"] = self.model._meta.verbose_name
@@ -193,7 +193,7 @@ class BaseUpdateView(UpdateView):
             return get_generic_form(self.model)
 
     def get_context_data(self, **kwargs):
-        context = super(BaseUpdateView, self).get_context_data()
+        context = super().get_context_data()
         context["docstring"] = f"{self.model.__doc__}"
         context["class_name"] = f"{self.model.__name__}"
         context["verbose_name"] = self.model._meta.verbose_name
@@ -210,7 +210,7 @@ def model_to_dict(instance):
     """
     field_dicts = []
     for x in instance._meta.get_fields():
-        f_type = "{}".format(type(x))
+        f_type = f"{type(x)}"
         field_dict = {
             "name": x.name,
             "help_text": getattr(x, "help_text", ""),
@@ -230,11 +230,7 @@ def model_to_dict(instance):
             else:
                 field_dict["verbose_name"] = getattr(x, "verbose_name", x.name)
             field_dict["f_type"] = "REVRESE_RELATION"
-        elif "related.ForeignKey" in f_type:
-            field_dict["verbose_name"] = getattr(x, "verbose_name", x.name)
-            field_dict["value"] = getattr(instance, x.name, "")
-            field_dict["f_type"] = "FK"
-        elif "TreeForeignKey" in f_type:
+        elif "related.ForeignKey" in f_type or "TreeForeignKey" in f_type:
             field_dict["verbose_name"] = getattr(x, "verbose_name", x.name)
             field_dict["value"] = getattr(instance, x.name, "")
             field_dict["f_type"] = "FK"

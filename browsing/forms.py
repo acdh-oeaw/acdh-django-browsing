@@ -1,6 +1,6 @@
-from django import forms
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Submit
+from django import forms
 
 
 def get_generic_form(model_class):
@@ -10,7 +10,7 @@ def get_generic_form(model_class):
             fields = "__all__"
 
         def __init__(self, *args, **kwargs):
-            super(GenericForm, self).__init__(*args, **kwargs)
+            super().__init__(*args, **kwargs)
             self.helper = FormHelper()
             self.helper.form_tag = True
             self.helper.form_class = "form-horizontal"

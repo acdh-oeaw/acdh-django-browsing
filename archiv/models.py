@@ -1,8 +1,8 @@
 from django.db import models
-from browsing.utils import model_to_dict
 from django.urls import reverse
-
 from next_prev import next_in_order, prev_in_order
+
+from browsing.utils import model_to_dict
 
 
 class Place(models.Model):
