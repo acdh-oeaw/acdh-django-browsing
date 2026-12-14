@@ -1,6 +1,7 @@
-name: flake8 Lint
+name: Lint
 
-on: [push, pull_request]
+on:
+  push:
 
 jobs:
   flake8-lint:
@@ -8,10 +9,10 @@ jobs:
     name: Lint
     steps:
       - name: Check out source repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Set up Python environment
-        uses: actions/setup-python@v4
+        uses: astral-sh/ruff-action@v4.1.0
         with:
-          python-version: "3.11"
-      - name: flake8 Lint
-        uses: py-actions/flake8@v2
+          src: "."
+      - name: Ruff check
+        run: ruff check -v

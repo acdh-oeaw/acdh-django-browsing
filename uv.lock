@@ -16,6 +16,7 @@ dependencies = [
     { name = "django-filter" },
     { name = "django-super-deduper" },
     { name = "django-tables2" },
+    { name = "ruff" },
     { name = "tablib" },
 ]
 
@@ -51,6 +52,7 @@ requires-dist = [
     { name = "django-tables2", specifier = ">=3.0.0" },
     { name = "flake8", marker = "extra == 'linting'" },
     { name = "pytest", marker = "extra == 'tests'" },
+    { name = "ruff", specifier = ">=0.17.7" },
     { name = "tablib" },
 ]
 provides-extras = ["tests", "linting", "build"]

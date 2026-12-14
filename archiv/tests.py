@@ -1,9 +1,8 @@
 from django.apps import apps
-from django.test import TestCase, Client
 from django.contrib.auth.models import User
+from django.test import Client, TestCase
 
 from archiv.models import Person
-
 
 MODELS = list(apps.all_models["archiv"].values())
 USER = {"username": "testuser", "password": "somepassword"}
