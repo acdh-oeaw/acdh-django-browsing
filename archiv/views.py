@@ -17,6 +17,9 @@ class StartView(TemplateView):
 
 class PersonListView(GenericListView):
     model = Person
+    exclude_columns = [
+        "place_of_birth",
+    ]
     init_columns = [
         "id",
         "name",

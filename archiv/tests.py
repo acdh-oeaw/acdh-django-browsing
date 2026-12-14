@@ -33,6 +33,16 @@ class EntitiesTestCase(TestCase):
                 response = client.get(url)
                 self.assertEqual(response.status_code, 200)
 
+    def test_person_list_initial_columns(self):
+        response = self.client.get(Person.get_listview_url())
+
+        self.assertEqual(set(response.context["table"].columns.names()), {"id", "name"})
+
+    def test_person_list_excludes_configured_columns(self):
+        response = self.client.get(Person.get_listview_url())
+
+        self.assertNotIn("place_of_birth", response.context["togglable_colums"])
+
     def test_003_detail_views(self):
         for x in MODELS:
             item = x.objects.first()

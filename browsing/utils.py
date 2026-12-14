@@ -56,7 +56,7 @@ class GenericListView(ExportMixin, django_tables2.SingleTableView):
         "id",
     ]
     enable_merge = False
-    excluded_cols = []
+    exclude_columns = []
     h1 = ""
     create_button_text = "Create new item"
     introduction = ""
